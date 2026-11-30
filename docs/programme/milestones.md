@@ -12,7 +12,7 @@ Status values: `todo`, `in progress`, `done`.
 | # | Week | Session topic | Deliverable (from the tracker) | Status |
 |---|---|---|---|---|
 | 0 | 1 | The plan and the pet project | Local Medplum up with seed data | in progress |
-| 1 | 1 | Medplum walkthrough and UK healthcare basics | Connect via `@medplum/core`; create a Patient and find it again | todo |
+| 1 | 1 | Medplum walkthrough and UK healthcare basics | Connect via `@medplum/core`; create a Patient and find it again | in progress |
 | 2 | 1 | Spec-driven agentic engineering | Spec + CLAUDE.md; agent builds NHS number validation (pure TypeScript) | todo |
 | 3 | 2 | Referrals, cover and intake in FHIR | Blind comparison on the referral model; agent implements; Bundle twice = one patient | todo |
 | 4 | 2 | UK codes and clinical safety | UK Core profile, SNOMED reason codes, hazard log started | todo |
@@ -53,13 +53,14 @@ Links: [runbook](../runbooks/local-medplum.md) · [learning log](../learning-log
 
 Session topics: Projects, auth, ClientApplication, `MedplumClient`; NHS vs private, PMI.
 
-Acceptance (ours, to refine in brainstorming):
+Acceptance: refined in brainstorming on 2026-11-30 and now kept in the
+[spec](../superpowers/specs/2026-11-30-connect-patient-design.md#acceptance-criteria). In short: the
+script creates the Patient only if no Patient with the same NHS number exists, finds it by that
+number, and the tests run against the real local server.
 
-- A ClientApplication exists in the local project and its credentials are in `.env`.
-- A TypeScript script authenticates with client credentials, creates a synthetic Patient and finds
-  it again by search.
-- An automated test covers create-then-find.
-- You can explain what a Project, a ClientApplication and a ProjectMembership are.
+Status: built and tested on branch `m01-connect-patient`; waiting for your read of the diff, the
+pull request and the review. Links: [plan](../superpowers/plans/2026-11-30-connect-patient.md) ·
+[learning log](../learning-log/m01-connect-patient.md)
 
 Concepts to read first: [Medplum primer](../knowledge/medplum-primer.md) sections 1–4,
 [FHIR primer](../knowledge/fhir-primer.md) sections 1–5.
@@ -105,5 +106,5 @@ Filled in as milestones start.
 
 | # | Spec | Plan | Pull request |
 |---|---|---|---|
-| 1 | | | |
+| 1 | [connect-patient design](../superpowers/specs/2026-11-30-connect-patient-design.md) | [connect-patient plan](../superpowers/plans/2026-11-30-connect-patient.md) | |
 | 2 | | | |

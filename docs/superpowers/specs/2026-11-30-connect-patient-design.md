@@ -31,7 +31,6 @@ client credentials) and three FHIR basics: a resource, an identifier, and a sear
 - Restricting what the ClientApplication may do. It keeps full access to its project until
   milestone 5 introduces AccessPolicy.
 - Transaction Bundles. Milestone 3 applies the same "only if missing" rule inside a Bundle.
-- An automated test for the "several Patients already match" failure (see Behaviour, step 5).
 - Unit tests with `MockClient`. There is no logic of our own yet for a mock to protect.
 
 ## Anti-goals
@@ -97,6 +96,9 @@ by hand), so that its cleanup never touches the script's Patient. Cases:
   Patient.
 - **Run twice.** A second "create if missing" returns the same `id`, and the search returns exactly
   one Patient.
+- **Several Patients match.** Added on 2026-11-30 when the developer approved the plan (it was a
+  non-goal in the first version of this spec): with two Patients under the test NHS number, "create
+  if missing" is refused and both Patients are left as they were.
 
 Each test deletes the Patients it created. It also clears any Patient left under the test NHS
 number before it starts, so that a crashed earlier run cannot make it fail.
@@ -157,26 +159,30 @@ deleteResource(resourceType: ResourceType, id: string, options?: MedplumRequestO
   expose the HTTP status.
 - A Medplum delete is a soft delete: the resource leaves search results but its history is kept.
 
+Observed on the live 5.2.18 server during the build: a conditional create answers `201` when
+nothing matches, `200` when one Patient matches, and `412` with OperationOutcome id
+`multiple-matches` when several do. `searchResources` returns an array with the raw Bundle
+attached.
+
 ## Left to the builder
 
 - File and function names, and the name of the npm script that runs the script.
 - How step 6 tells "created" from "already existed", given that the SDK does not expose the status.
 - ESLint and Prettier rule sets; start from the recommended presets.
 - Exact wording of messages.
-- Confirming on the live server, during the first failing tests, that Medplum answers a conditional
-  create with several matches as the FHIR specification says (`412`).
 
 ## Acceptance criteria
 
-- [ ] A ClientApplication exists in a normal (not Super Admin) project on the local server, and its
-      id and secret are in `.env`. The developer does this by hand.
-- [ ] The confirmed clicks for creating the project and the client are in the
+- [x] A ClientApplication exists in a normal (not Super Admin) project on the local server, and its
+      id and secret are in `.env`. The developer does this by hand. A test asserts it.
+- [x] The confirmed clicks for creating the project and the client are in the
       [runbook](../../runbooks/local-medplum.md).
-- [ ] Running the script on an empty project creates the Patient and reports its `id`.
-- [ ] Running it again reports that the Patient already existed, with the same `id`.
-- [ ] `npm test` passes with local Medplum running, and both test cases were written before the
+- [x] Running the script on an empty project creates the Patient and reports its `id`. Recorded in
+      the [learning log](../../learning-log/m01-connect-patient.md).
+- [x] Running it again reports that the Patient already existed, with the same `id`.
+- [x] `npm test` passes with local Medplum running, and the test cases were written before the
       code they cover.
-- [ ] Type check, lint and format check pass.
+- [x] Type check, lint and format check pass.
 - [ ] The developer can explain what a Project, a ClientApplication and a ProjectMembership are,
       in the [learning log](../../learning-log/README.md) entry.
 

@@ -68,7 +68,10 @@ const found = await medplum.searchOne('Patient', {
 
 Methods you will use most: `createResource`, `readResource`, `updateResource`, `searchResources`,
 `searchOne`, `createResourceIfNoneExist` (conditional create), `executeBatch` (send a Bundle).
-The exact signatures are confirmed against the installed version in milestone 1.
+The exact signatures were checked against the 5.2.18 package in milestone 1; see
+[SDK facts checked](../superpowers/specs/2026-11-30-connect-patient-design.md#sdk-facts-checked-against-medplumcore-5218).
+The real code in `src/patient.ts` does not use the plain `createResource` shown above: it uses
+`createResourceIfNoneExist`, so that running it twice leaves one Patient.
 
 For unit tests, `@medplum/mock` provides `MockClient`, an in-memory stand-in with the same
 interface.

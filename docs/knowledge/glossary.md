@@ -8,6 +8,7 @@ One line per term. Add to it at the end of every milestone. Longer explanations 
 |---|---|
 | FHIR | HL7's standard for healthcare data: JSON resources plus a REST API. We use R4. |
 | Resource | One FHIR document type, such as Patient or Appointment. |
+| Patient | The resource for a person receiving care: identifiers, names, birth date and more. |
 | Reference | A pointer from one resource to another, written `Type/id`. |
 | Identifier | A business identifier as a `{ system, value }` pair, for example an NHS number. |
 | Coding | One code from one vocabulary: `{ system, code, display }`. |
@@ -15,6 +16,9 @@ One line per term. Add to it at the end of every milestone. Longer explanations 
 | Bundle | A container of resources: search results, a transaction, a batch. |
 | Transaction | A Bundle whose writes all succeed or all fail. |
 | Conditional create | "Create unless a match already exists." The basis of idempotent loads. |
+| `If-None-Exist` | The HTTP header that makes a create conditional. Its value is a search query. |
+| Token search | Searching a coded field with `system\|value`, for example an identifier. |
+| OperationOutcome | The resource a server returns to describe an error or warning. |
 | Search parameter | A named, indexed query field on a resource type. |
 | Profile | Extra rules on a resource type for one context, defined by a StructureDefinition. |
 | Extension | The standard way to add a field that base FHIR does not have. |
@@ -36,7 +40,11 @@ One line per term. Add to it at the end of every milestone. Longer explanations 
 | ProjectMembership | Connects a user, client or bot to a project, with a profile and an optional AccessPolicy. |
 | Super admin | A server-wide administrator on a self-hosted server. |
 | ClientApplication | Machine credentials (id and secret) for the OAuth client credentials flow. |
+| Client credentials flow | OAuth login for code without a person: id and secret are exchanged for an access token. |
 | MedplumClient | The TypeScript SDK class in `@medplum/core`. |
+| `createResourceIfNoneExist` | The SDK method for a conditional create: one `POST` with `If-None-Exist`. |
+| Soft delete | Medplum's normal delete: the resource leaves search results but its history is kept. |
+| `$expunge` | Medplum's permanent delete, history included. Project admins only. |
 | AccessPolicy | A Medplum resource limiting what a membership can read and write. |
 | Subscription | "When a matching resource changes, notify this endpoint or Bot." |
 | Bot | A TypeScript function stored in Medplum and run by the server. |
