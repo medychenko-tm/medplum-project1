@@ -1,0 +1,8 @@
+# Prettier covers code and config only; existing documents are not reformatted.
+docs/
+*.md
+docker-compose.yml
+package-lock.json
+.worktrees/
+.superpowers/
+.claude/
