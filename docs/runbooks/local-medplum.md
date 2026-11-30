@@ -64,9 +64,10 @@ Two things that went wrong the first time:
 - **Do not use the "New Project" resource form** (`/Project/new`, reached from the resource type
   list). It creates a bare Project resource without a ProjectMembership for you, so you cannot
   switch into it. Use the sign-in link in step 1.
-- **A client created while you are still in Super Admin is a super admin client.** The login works,
-  so nothing looks wrong, but the test "is not working in the Super Admin project" fails. If that
-  happens, repeat steps 1–5 and replace the values in `.env`.
+- **A client created while you are still in Super Admin is a super admin client.** Medplum accepts
+  the login, so nothing looks wrong on the server. The script and the tests refuse to continue and
+  say "These credentials belong to the Super Admin project". If that happens, repeat steps 1–5 and
+  replace the values in `.env`.
 
 Reference: [client credentials](https://www.medplum.com/docs/auth/client-credentials).
 

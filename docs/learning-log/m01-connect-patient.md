@@ -12,7 +12,7 @@ _yours_ are prompts: the entry is your notes for the Handl checks, so write them
 A TypeScript project (Node 22, Vitest, ESLint, Prettier) with three small modules and one script.
 `npm run connect-patient` logs in to local Medplum with the client credentials flow, creates one
 synthetic Patient only if no Patient with the same NHS number exists, and finds it again by
-searching on that NHS number. 17 tests cover it; 10 of them run against the real local server.
+searching on that NHS number. 19 tests cover it; 9 of them make requests to the real local server.
 
 Recorded run on 2026-11-30, first and second time:
 
@@ -64,7 +64,8 @@ What the server answered to a conditional create, observed on Medplum 5.2.18:
 _Yours. Some things that happened in this session, as prompts:_
 
 - The first ClientApplication was created while still in the Super Admin project. Login worked and
-  nothing looked wrong; only a test (`isSuperAdmin()` must be false) caught it.
+  nothing looked wrong; only a test (`isSuperAdmin()` must be false) caught it. `connect()` now
+  refuses such a login with a readable message.
 - The "New Project" resource form (`/Project/new`) is not how you create a project you can work in.
 - An NHS number is not unique in FHIR: two plain creates with the same number both succeed.
 - A second run of the script changed nothing, not even the Patient's version.
@@ -86,6 +87,9 @@ the diff._
   one unauthenticated screen and the docs; the first attempt still ended in Super Admin. The
   runbook now records the confirmed steps and both mistakes.
 - **TypeScript is 6.0.3, not 7**, because typescript-eslint 8.74 supports only `<6.1.0`.
+- **The final review found one gap in the agent's plan.** The spec ruled out working in Super
+  Admin, but only a test enforced it, so the script itself would still have written a Patient
+  there. Fixed by a guard in `connect()`, written test-first.
 - Would a CLAUDE.md rule have prevented any of this? Candidate: "After a ClientApplication is
   created, verify with a test that it is not a super admin before writing any data."
 

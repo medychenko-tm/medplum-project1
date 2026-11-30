@@ -7,6 +7,20 @@ export class MedplumConnectionError extends Error {
 }
 
 /**
+ * Refuses a login that belongs to the Super Admin project. Such a client logs in without any
+ * error, but it bypasses access control and its searches are not confined to one project.
+ */
+export function assertNormalProject(medplum: Pick<MedplumClient, 'isSuperAdmin'>): void {
+  if (medplum.isSuperAdmin()) {
+    throw new MedplumConnectionError(
+      'These credentials belong to the Super Admin project. Create a ClientApplication in a ' +
+        'normal project and put its id and secret in .env (see "Create a project and a ' +
+        'ClientApplication" in docs/runbooks/local-medplum.md).',
+    );
+  }
+}
+
+/**
  * Returns a MedplumClient that is logged in with the OAuth client credentials flow:
  * the ClientApplication's id and secret are exchanged for an access token, with no person involved.
  */
@@ -32,5 +46,6 @@ export async function connect(config: MedplumConfig): Promise<MedplumClient> {
       { cause: err },
     );
   }
+  assertNormalProject(medplum);
   return medplum;
 }

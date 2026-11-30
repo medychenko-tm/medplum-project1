@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadConfig } from './config.ts';
-import { connect, MedplumConnectionError } from './medplum-client.ts';
+import { assertNormalProject, connect, MedplumConnectionError } from './medplum-client.ts';
 
 // Integration tests: they need local Medplum running and a filled .env.
 const config = loadConfig();
@@ -37,5 +37,18 @@ describe('connect', () => {
     await expect(attempt).rejects.toBeInstanceOf(MedplumConnectionError);
     await expect(attempt).rejects.toThrow('Cannot reach Medplum at http://127.0.0.1:1/');
     await expect(attempt).rejects.toThrow('docker compose up -d --wait');
+  });
+});
+
+describe('assertNormalProject', () => {
+  it('refuses a Super Admin login and points to the runbook', () => {
+    const act = () => assertNormalProject({ isSuperAdmin: () => true });
+    expect(act).toThrow(MedplumConnectionError);
+    expect(act).toThrow(/Super Admin project/);
+    expect(act).toThrow(/docs\/runbooks\/local-medplum\.md/);
+  });
+
+  it('accepts a login in a normal project', () => {
+    expect(() => assertNormalProject({ isSuperAdmin: () => false })).not.toThrow();
   });
 });

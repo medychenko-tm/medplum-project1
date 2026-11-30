@@ -70,7 +70,9 @@ primers already use, and nothing else:
 1. Read `MEDPLUM_BASE_URL`, `MEDPLUM_CLIENT_ID` and `MEDPLUM_CLIENT_SECRET` from `.env`. If any is
    missing or empty, stop with a message that names the variable and points to the runbook.
 2. Log in with the client credentials flow. If the server rejects the login, stop with a message
-   that says so. Never print the secret.
+   that says so. Never print the secret. If the login belongs to the Super Admin project, stop with
+   a message that points to the runbook (added on 2026-11-30 after the final review, to enforce the
+   anti-goal above in the script and not only in a test).
 3. Create the Patient only if none exists with that NHS number. On the wire this is one request:
 
    ```
