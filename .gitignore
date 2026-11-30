@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Secrets and local config: never commit
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Private notes: kept on this machine, not shared
+docs/questions-for-thiago.md
+
+# Superpowers worktrees
+.worktrees/
+
+# OS and editor
+.DS_Store
+.idea/
+.vscode/
