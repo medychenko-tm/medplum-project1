@@ -1,9 +1,9 @@
 # Milestone 2: NHS number validation, and CLAUDE.md brought up to date
 
-Date finished: pending (pull request not opened yet) ·
+Date finished: pending (pull request open, not merged) ·
 Spec: [nhs-number-validation design](../superpowers/specs/2026-12-07-nhs-number-validation-design.md) ·
 Plan: [nhs-number-validation plan](../superpowers/plans/2026-12-07-nhs-number-validation.md) ·
-PR: pending
+PR: [#2](https://github.com/medychenko-tm/medplum-project1/pull/2)
 
 Drafted by the agent on 2026-12-07. The factual sections are filled in. The sections marked
 _yours_ are prompts: the entry is your notes for the Handl checks, so write them in your own words.

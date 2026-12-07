@@ -73,7 +73,9 @@ Session topics: Superpowers workflow, CLAUDE.md, reviewing AI-written code.
 Acceptance: refined in brainstorming on 2026-12-07 and now kept in the
 [spec](../superpowers/specs/2026-12-07-nhs-number-validation-design.md#acceptance-criteria).
 
-Status: built and tested on branch `m02-nhs-number-validation`. Links:
+Status: built and tested on branch `m02-nhs-number-validation`;
+[pull request #2](https://github.com/medychenko-tm/medplum-project1/pull/2) opened on 2026-12-07. Waiting for your review notes, the review and the
+merge. Links:
 [plan](../superpowers/plans/2026-12-07-nhs-number-validation.md) · [learning log](../learning-log/m02-nhs-number-validation.md)
 
 Concepts to read first: the NHS number section of the
@@ -103,4 +105,4 @@ Filled in as milestones start.
 | # | Spec | Plan | Pull request |
 |---|---|---|---|
 | 1 | [connect-patient design](../superpowers/specs/2026-11-30-connect-patient-design.md) | [connect-patient plan](../superpowers/plans/2026-11-30-connect-patient.md) | [#1](https://github.com/medychenko-tm/medplum-project1/pull/1) |
-| 2 | [nhs-number-validation design](../superpowers/specs/2026-12-07-nhs-number-validation-design.md) | [nhs-number-validation plan](../superpowers/plans/2026-12-07-nhs-number-validation.md) | |
+| 2 | [nhs-number-validation design](../superpowers/specs/2026-12-07-nhs-number-validation-design.md) | [nhs-number-validation plan](../superpowers/plans/2026-12-07-nhs-number-validation.md) | [#2](https://github.com/medychenko-tm/medplum-project1/pull/2) |
