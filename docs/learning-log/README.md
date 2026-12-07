@@ -10,6 +10,7 @@ The agent may draft the factual parts ("what was built"); the rest is yours.
 | # | Entry |
 |---|---|
 | 0 | [Local Medplum up](m00-local-medplum.md) |
+| 1 | [Connect, create a Patient, find it again](m01-connect-patient.md) |
 
 ## Template
 
