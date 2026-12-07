@@ -1,6 +1,6 @@
 # Milestone 1: connect via `@medplum/core`; create a Patient and find it again
 
-Date finished: pending (pull request open, not merged) ·
+Date finished: 2026-12-07 ·
 Spec: [connect-patient design](../superpowers/specs/2026-11-30-connect-patient-design.md) ·
 Plan: [connect-patient plan](../superpowers/plans/2026-11-30-connect-patient.md) ·
 PR: [#1](https://github.com/medychenko-tm/medplum-project1/pull/1)

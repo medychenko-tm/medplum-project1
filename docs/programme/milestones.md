@@ -12,8 +12,8 @@ Status values: `todo`, `in progress`, `done`.
 | # | Week | Session topic | Deliverable (from the tracker) | Status |
 |---|---|---|---|---|
 | 0 | 1 | The plan and the pet project | Local Medplum up with seed data | in progress |
-| 1 | 1 | Medplum walkthrough and UK healthcare basics | Connect via `@medplum/core`; create a Patient and find it again | in progress |
-| 2 | 1 | Spec-driven agentic engineering | Spec + CLAUDE.md; agent builds NHS number validation (pure TypeScript) | todo |
+| 1 | 1 | Medplum walkthrough and UK healthcare basics | Connect via `@medplum/core`; create a Patient and find it again | done |
+| 2 | 1 | Spec-driven agentic engineering | Spec + CLAUDE.md; agent builds NHS number validation (pure TypeScript) | in progress |
 | 3 | 2 | Referrals, cover and intake in FHIR | Blind comparison on the referral model; agent implements; Bundle twice = one patient | todo |
 | 4 | 2 | UK codes and clinical safety | UK Core profile, SNOMED reason codes, hazard log started | todo |
 | 5 | 3 | AccessPolicy and Provenance | Role policies; Provenance on writes; tests prove each "Cannot" rule | todo |
@@ -58,9 +58,9 @@ Acceptance: refined in brainstorming on 2026-11-30 and now kept in the
 script creates the Patient only if no Patient with the same NHS number exists, finds it by that
 number, and the tests run against the real local server.
 
-Status: built and tested on branch `m01-connect-patient`;
-[pull request #1](https://github.com/medychenko-tm/medplum-project1/pull/1) opened on 2026-12-02.
-Waiting for your read of the diff, your learning-log sections, the review and the merge. Links: [plan](../superpowers/plans/2026-11-30-connect-patient.md) ·
+Status: done. [Pull request #1](https://github.com/medychenko-tm/medplum-project1/pull/1) merged on
+2026-12-07. The learning-log "Concepts used" list is still to be completed. Links:
+[plan](../superpowers/plans/2026-11-30-connect-patient.md) ·
 [learning log](../learning-log/m01-connect-patient.md)
 
 Concepts to read first: [Medplum primer](../knowledge/medplum-primer.md) sections 1–4,
@@ -70,16 +70,11 @@ Concepts to read first: [Medplum primer](../knowledge/medplum-primer.md) section
 
 Session topics: Superpowers workflow, CLAUDE.md, reviewing AI-written code.
 
-Acceptance (ours, to refine in brainstorming):
+Acceptance: refined in brainstorming on 2026-12-07 and now kept in the
+[spec](../superpowers/specs/2026-12-07-nhs-number-validation-design.md#acceptance-criteria).
 
-- A spec you authored through brainstorming exists in `docs/superpowers/specs/`, and a plan in
-  `docs/superpowers/plans/`.
-- A pure TypeScript function validates an NHS number (format and Modulus 11 check digit) with no
-  Medplum or network dependency.
-- Tests were written first and cover valid numbers, wrong check digits, the "check digit 10" case
-  and malformed input.
-- CLAUDE.md is updated with anything the agent got wrong that a rule would have prevented.
-- You reviewed the agent's code and recorded what you changed or questioned.
+Status: built and tested on branch `m02-nhs-number-validation`. Links:
+[plan](../superpowers/plans/2026-12-07-nhs-number-validation.md) · [learning log](../learning-log/m02-nhs-number-validation.md)
 
 Concepts to read first: the NHS number section of the
 [UK healthcare primer](../knowledge/uk-healthcare-primer.md#nhs-number).
@@ -108,4 +103,4 @@ Filled in as milestones start.
 | # | Spec | Plan | Pull request |
 |---|---|---|---|
 | 1 | [connect-patient design](../superpowers/specs/2026-11-30-connect-patient-design.md) | [connect-patient plan](../superpowers/plans/2026-11-30-connect-patient.md) | [#1](https://github.com/medychenko-tm/medplum-project1/pull/1) |
-| 2 | | | |
+| 2 | [nhs-number-validation design](../superpowers/specs/2026-12-07-nhs-number-validation-design.md) | [nhs-number-validation plan](../superpowers/plans/2026-12-07-nhs-number-validation.md) | |

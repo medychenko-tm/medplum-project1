@@ -169,15 +169,15 @@ project is synthetic.
 
 ## Acceptance criteria
 
-- [ ] `parseNhsNumber` returns the expected result for every input in the tests table, written
+- [x] `parseNhsNumber` returns the expected result for every input in the tests table, written
       before the code.
-- [ ] Search and create refuse each invalid number with `InvalidNhsNumberError` and its message,
+- [x] Search and create refuse each invalid number with `InvalidNhsNumberError` and its message,
       and a test proves no request was sent.
-- [ ] A search typed as `999 000 0026` finds the Patient stored as `9990000026`, and
+- [x] A search typed as `999 000 0026` finds the Patient stored as `9990000026`, and
       `ensurePatient` stores the cleaned form.
-- [ ] Milestone 1's tests and the `connect-patient` script still pass.
-- [ ] `npm run check` passes: type check, lint, format check and all tests.
-- [ ] CLAUDE.md has the two changes above.
+- [x] Milestone 1's tests and the `connect-patient` script still pass.
+- [x] `npm run check` passes: type check, lint, format check and all tests.
+- [x] CLAUDE.md has the two changes above.
 - [ ] The developer reviewed the agent's code and recorded what they changed or questioned in the
       learning log.
 

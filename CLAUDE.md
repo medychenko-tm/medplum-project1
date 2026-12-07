@@ -43,8 +43,11 @@ Full description: [docs/workflow/development-workflow.md](docs/workflow/developm
 
 TypeScript (strict), Node 22, npm, Vitest, ESLint and Prettier, `@medplum/core` and
 `@medplum/fhirtypes`. These are defaults until Chimera's stack is known
-([decision 0003](docs/decisions/0003-default-typescript-stack.md)). No `package.json` exists yet;
-milestone 1 creates it.
+([decision 0003](docs/decisions/0003-default-typescript-stack.md)).
+
+- **Check SDK behaviour against the installed package**, not its documentation: read the types
+  and code under `node_modules/@medplum/`. In milestone 1 the doc comment on
+  `createResourceIfNoneExist` said search-then-create, but 5.2.18 sends one conditional request.
 
 ## Commands
 
@@ -54,6 +57,12 @@ docker compose ps               # health of the four services
 docker compose logs -f medplum-server
 docker compose down             # stop, keep data
 docker compose down -v          # stop and wipe the database
+```
+
+```bash
+npm test                        # all tests; needs local Medplum running and a filled .env
+npm run check                   # type check, lint, format check, then all tests
+npm run connect-patient         # milestone 1 script: create the Patient if missing, find it
 ```
 
 Details and troubleshooting: [docs/runbooks/local-medplum.md](docs/runbooks/local-medplum.md).
