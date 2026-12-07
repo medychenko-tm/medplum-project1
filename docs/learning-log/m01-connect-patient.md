@@ -1,8 +1,9 @@
 # Milestone 1: connect via `@medplum/core`; create a Patient and find it again
 
-Date finished: pending (pull request not opened yet) ·
+Date finished: pending (pull request open, not merged) ·
 Spec: [connect-patient design](../superpowers/specs/2026-11-30-connect-patient-design.md) ·
-Plan: [connect-patient plan](../superpowers/plans/2026-11-30-connect-patient.md) · PR: pending
+Plan: [connect-patient plan](../superpowers/plans/2026-11-30-connect-patient.md) ·
+PR: [#1](https://github.com/medychenko-tm/medplum-project1/pull/1)
 
 Drafted by the agent on 2026-11-30. The factual sections are filled in. The sections marked
 _yours_ are prompts: the entry is your notes for the Handl checks, so write them in your own words.
@@ -33,7 +34,14 @@ Search by NHS number found 1 Patient: Patient/781e26b0-5539-4c7c-852b-023c808720
 _Yours. One line each, in your own words, and where it showed up in the code. The milestone asks
 that you can explain the first three._
 
-- **Project**:
+_On 2026-12-07 the developer chose to finish the milestone first and fill in the rest of this
+list later. Until then, the acceptance criterion about Project, ClientApplication and
+ProjectMembership stays open._
+
+- **Medplum**: Medplum this is a open-source healthcare platform that allow to work with FHIR data
+  model and build the rapid apps for managing/tracking patient information.
+- **Project**: Each project this is isolated data-structure with own business logic. Project has
+  own patients and own features.
 - **ClientApplication**:
 - **ProjectMembership**:
 - **Client credentials flow** (`src/medplum-client.ts`):

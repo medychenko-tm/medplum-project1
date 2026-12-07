@@ -58,8 +58,9 @@ Acceptance: refined in brainstorming on 2026-11-30 and now kept in the
 script creates the Patient only if no Patient with the same NHS number exists, finds it by that
 number, and the tests run against the real local server.
 
-Status: built and tested on branch `m01-connect-patient`; waiting for your read of the diff, the
-pull request and the review. Links: [plan](../superpowers/plans/2026-11-30-connect-patient.md) ·
+Status: built and tested on branch `m01-connect-patient`;
+[pull request #1](https://github.com/medychenko-tm/medplum-project1/pull/1) opened on 2026-12-02.
+Waiting for your read of the diff, your learning-log sections, the review and the merge. Links: [plan](../superpowers/plans/2026-11-30-connect-patient.md) ·
 [learning log](../learning-log/m01-connect-patient.md)
 
 Concepts to read first: [Medplum primer](../knowledge/medplum-primer.md) sections 1–4,
@@ -106,5 +107,5 @@ Filled in as milestones start.
 
 | # | Spec | Plan | Pull request |
 |---|---|---|---|
-| 1 | [connect-patient design](../superpowers/specs/2026-11-30-connect-patient-design.md) | [connect-patient plan](../superpowers/plans/2026-11-30-connect-patient.md) | |
+| 1 | [connect-patient design](../superpowers/specs/2026-11-30-connect-patient-design.md) | [connect-patient plan](../superpowers/plans/2026-11-30-connect-patient.md) | [#1](https://github.com/medychenko-tm/medplum-project1/pull/1) |
 | 2 | | | |
