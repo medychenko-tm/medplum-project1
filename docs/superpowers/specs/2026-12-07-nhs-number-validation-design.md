@@ -65,9 +65,11 @@ can be right, so the number is never valid. See the
 
 ### Cleaning what was typed
 
-**(agent's call, not objected to)** Spaces and hyphens anywhere, and whitespace around the number,
-are removed before checking. Anything else (letters, dots, slashes, a tab inside the number) is
-refused, not removed.
+**(agent's call, not objected to)** Ordinary spaces and hyphens anywhere, and whitespace around the number,
+are removed before checking, so `999 000 0018` is valid. Anything else (letters, dots, slashes, tabs
+inside the number, non-breaking spaces, en dashes, full-width digits) is refused, not removed.
+Non-breaking spaces are refused because they look like ordinary spaces but usually come from pasted
+text.
 
 ### The function
 
@@ -115,8 +117,9 @@ project is synthetic.
 | Input | Case | Expected |
 |---|---|---|
 | `9990000018` | valid, the script's number | `9990000018` |
-| `999 000 0026`, `999-000-0026`, `" 9990000026 "` | valid, typed in different shapes | `9990000026` |
+| `999 000 0018`, `999 000 0026`, `999-000-0026`, `" 9990000026 "` | valid, typed in different shapes (ordinary spaces and hyphens are cleaned) | `9990000018`, `9990000026` |
 | `9990000050` | valid, the calculation gives 11 so the check digit is 0 | `9990000050` |
+| `999 000 0018` with non-breaking spaces (U+00A0), en dashes, full-width digits | looks like a valid number but is pasted text; refused, not cleaned | `invalid-characters` |
 | `9990000019` | typo, check digit should be 8 | `wrong-check-digit` |
 | `9990000000` | the calculation gives 10 | `check-digit-impossible` |
 | `999000001`, `99900000188`, empty | wrong length | `wrong-length` |

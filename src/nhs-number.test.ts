@@ -11,6 +11,7 @@ const ONLY_DIGITS = 'it may contain only digits, spaces and hyphens.';
 describe('parseNhsNumber', () => {
   it.each([
     ['9990000018', '9990000018'],
+    ['999 000 0018', '9990000018'],
     ['999 000 0026', '9990000026'],
     ['999-000-0026', '9990000026'],
     [' 9990000026 ', '9990000026'],
@@ -34,8 +35,9 @@ describe('parseNhsNumber', () => {
     ['99900000A8', 'invalid-characters', ONLY_DIGITS],
     ['999.000.0018', 'invalid-characters', ONLY_DIGITS],
     // Pasted from a web page or PDF: non-breaking spaces, en dashes, full-width digits.
-    ['999 000 0018', 'invalid-characters', ONLY_DIGITS],
-    ['999–000–0018', 'invalid-characters', ONLY_DIGITS],
+    // Only ASCII spaces are cleaned; these look the same on screen but are refused.
+    ['999\u00a0000\u00a00018', 'invalid-characters', ONLY_DIGITS],
+    ['999\u2013000\u20130018', 'invalid-characters', ONLY_DIGITS],
     ['９９９０００００１８', 'invalid-characters', ONLY_DIGITS],
     ['999\t000\t0018', 'invalid-characters', ONLY_DIGITS],
   ])('refuses %j as %s', (input, problem, reason) => {
