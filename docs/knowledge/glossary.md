@@ -61,6 +61,7 @@ One line per term. Add to it at the end of every milestone. Longer explanations 
 | Referral | A request from one clinician for another service to see a patient. |
 | Intake | The steps between a referral arriving and the patient being seen. |
 | NHS number | Ten-digit patient identifier with a Modulus 11 check digit. `999…` is the test range. |
+| Check digit (Modulus 11) | The tenth digit of an NHS number, calculated from the first nine. A result of 10 means the number can never be valid. |
 | ODS code | Identifier for a health organisation. |
 | SNOMED CT | The NHS's mandated clinical terminology. |
 | LOINC | Codes for observations and standard questionnaires. |

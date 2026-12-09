@@ -1,6 +1,7 @@
 import { OperationOutcomeError } from '@medplum/core';
 import type { MedplumClient, WithId } from '@medplum/core';
 import type { Patient } from '@medplum/fhirtypes';
+import { requireNhsNumber } from './nhs-number.ts';
 
 /** The identifier system that says "this value is an NHS number". */
 export const NHS_NUMBER_SYSTEM = 'https://fhir.nhs.uk/Id/nhs-number';
@@ -30,13 +31,18 @@ function nhsNumberToken(nhsNumber: string): string {
   return `${NHS_NUMBER_SYSTEM}|${nhsNumber}`;
 }
 
-/** GET /fhir/R4/Patient?identifier=https://fhir.nhs.uk/Id/nhs-number|<nhsNumber> */
+/**
+ * GET /fhir/R4/Patient?identifier=https://fhir.nhs.uk/Id/nhs-number|<nhsNumber>
+ *
+ * The number may be typed with spaces or hyphens. An invalid one is refused with
+ * InvalidNhsNumberError before any request is sent.
+ */
 export async function findPatientsByNhsNumber(
   medplum: MedplumClient,
   nhsNumber: string,
 ): Promise<WithId<Patient>[]> {
   const found = await medplum.searchResources('Patient', {
-    identifier: nhsNumberToken(nhsNumber),
+    identifier: nhsNumberToken(requireNhsNumber(nhsNumber)),
   });
   // The SDK returns an array with the raw search Bundle attached; hand back a plain array.
   return [...found];
@@ -58,15 +64,31 @@ function nhsNumberOf(patient: Patient): string {
   return nhsNumber;
 }
 
+/** A copy of the Patient whose first NHS number identifier carries the given value. */
+function withNhsNumber(patient: Patient, nhsNumber: string): Patient {
+  const index = patient.identifier?.findIndex((id) => id.system === NHS_NUMBER_SYSTEM) ?? -1;
+  return {
+    ...patient,
+    identifier: patient.identifier?.map((id, i) =>
+      i === index ? { ...id, value: nhsNumber } : id,
+    ),
+  };
+}
+
 /**
  * Creates the Patient only if no Patient with the same NHS number exists (a FHIR conditional
  * create). An existing Patient is returned untouched.
+ *
+ * The NHS number may be typed with spaces or hyphens; the cleaned ten-digit form is stored. An
+ * invalid one is refused with InvalidNhsNumberError before any request is sent. The Patient
+ * passed in is not changed.
  */
 export async function ensurePatient(
   medplum: MedplumClient,
-  patient: Patient,
+  typedPatient: Patient,
 ): Promise<EnsurePatientResult> {
-  const nhsNumber = nhsNumberOf(patient);
+  const nhsNumber = requireNhsNumber(nhsNumberOf(typedPatient));
+  const patient = withNhsNumber(typedPatient, nhsNumber);
 
   // The SDK does not say whether the server created or found the Patient, so look first.
   const idsBefore = (await findPatientsByNhsNumber(medplum, nhsNumber)).map((p) => p.id);
