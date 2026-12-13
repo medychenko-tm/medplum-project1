@@ -69,6 +69,22 @@ describe('ensurePatient', () => {
     expect(second.patient.meta?.versionId).toBe(first.patient.meta?.versionId);
   });
 
+  it('finds a Patient by a number typed with spaces', async () => {
+    const { patient } = await ensurePatient(medplum, syntheticPatient(TEST_NHS_NUMBER));
+    const found = await findPatientsByNhsNumber(medplum, '999 000 0026');
+    expect(found.map((p) => p.id)).toEqual([patient.id]);
+  });
+
+  it('stores the cleaned number when given a typed shape', async () => {
+    const input = syntheticPatient('999 000 0026');
+    const { patient, outcome } = await ensurePatient(medplum, input);
+    expect(outcome).toBe('created');
+    expect(patient.identifier).toEqual([
+      { system: 'https://fhir.nhs.uk/Id/nhs-number', value: '9990000026' },
+    ]);
+    expect(input.identifier?.[0]?.value).toBe('999 000 0026');
+  });
+
   it('refuses, and changes nothing, when several Patients already match', async () => {
     await medplum.createResource(syntheticPatient(TEST_NHS_NUMBER));
     await medplum.createResource(syntheticPatient(TEST_NHS_NUMBER));

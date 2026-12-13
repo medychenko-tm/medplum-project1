@@ -11,6 +11,7 @@ The agent may draft the factual parts ("what was built"); the rest is yours.
 |---|---|
 | 0 | [Local Medplum up](m00-local-medplum.md) |
 | 1 | [Connect, create a Patient, find it again](m01-connect-patient.md) |
+| 2 | [NHS number validation](m02-nhs-number-validation.md) |
 
 ## Template
 
